@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vaibhavi Kadam | Full Stack Developer</title>
+    <meta name="description" content="Portfolio of Vaibhavi Kadam - Full Stack Developer & Backend Specialist" />
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'sans-serif'] },
+            colors: { slate: { 950: '#020617' } },
+            animation: {
+              'blob': 'blob 7s infinite',
+            },
+            keyframes: {
+              blob: {
+                '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                '100%': { transform: 'translate(0px, 0px) scale(1)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body { background-color: #020617; color: #f8fafc; }
+      
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #0f172a; }
+      ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+      
+      .glass-card {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+      
+      .neon-text {
+        background: linear-gradient(to right, #e879f9, #a855f7, #6366f1, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+      }
+      
+      .bg-grid-pattern {
+        background-size: 40px 40px;
+        background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      }
+
+      /* Scroll Animation Classes */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Modal Animation */
+      .modal-enter { animation: modalIn 0.3s ease-out forwards; }
+      @keyframes modalIn {
+        from { opacity: 0; transform: scale(0.95) translateY(20px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24"
+  }
+}
+</script>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Background -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden bg-slate-950">
+      <div class="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
+      <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob"></div>
+      <div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-cyan-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob animation-delay-2000"></div>
+      <div class="absolute -bottom-32 left-20 w-96 h-96 bg-fuchsia-600 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob animation-delay-4000"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-slate-950/50 to-slate-950 pointer-events-none"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="#" class="text-xl font-bold tracking-tight text-white hover:text-cyan-400 transition-colors">Vaibhavi Kadam</a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#work" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors relative group">Work<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span></a>
+          <a href="#tools-lab" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors relative group">Tools Lab<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span></a>
+          <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors relative group">Skills<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span></a>
+          <a href="#journey" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors relative group">Journey<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span></a>
+          <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-cyan-400 transition-colors relative group">Contact<span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span></a>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 border-b border-white/10 backdrop-blur-xl">
+        <div class="flex flex-col p-6 space-y-4">
+          <a href="#work" class="mobile-link text-lg font-medium text-slate-300 hover:text-cyan-400">Work</a>
+          <a href="#tools-lab" class="mobile-link text-lg font-medium text-slate-300 hover:text-cyan-400">Tools Lab</a>
+          <a href="#skills" class="mobile-link text-lg font-medium text-slate-300 hover:text-cyan-400">Skills</a>
+          <a href="#journey" class="mobile-link text-lg font-medium text-slate-300 hover:text-cyan-400">Journey</a>
+          <a href="#contact" class="mobile-link text-lg font-medium text-slate-300 hover:text-cyan-400">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        
+      <!-- Hero Section -->
+      <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden reveal active">
+        <div class="max-w-4xl w-full px-6 flex flex-col items-center text-center space-y-8">
+          
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+            <i data-lucide="server" class="w-3 h-3"></i> Full Stack Developer · Backend Focused
+          </div>
+
+          <!-- Profile Image -->
+          <div class="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden glass-card p-1 border border-white/10 shadow-2xl shadow-cyan-500/20 my-4">
+             <img src="vaibhavi.jpeg" alt="Vaibhavi Kadam" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Vaibhavi+Kadam&background=0D8ABC&color=fff&size=256';">
+          </div>
+
+          <!-- Headings -->
+          <h2 class="text-2xl md:text-4xl font-bold text-slate-300">
+            Keep it <span class="neon-text">Simple, Silly.</span>
+          </h2>
+          
+          <p class="text-lg text-slate-400 max-w-2xl leading-relaxed">
+            Hi, I’m Vaibhavi — a Full Stack Developer passionate about backend engineering, scalable APIs, and AI-driven applications.
+          </p>
+
+          <!-- Status Cards -->
+          <div class="flex flex-wrap justify-center gap-3 py-2">
+             <div class="glass-card px-4 py-2 rounded-lg flex items-center gap-2 text-sm text-slate-200 border-l-4 border-l-purple-500">
+                <i data-lucide="award" class="w-4 h-4 text-purple-400"></i>
+                <span>GATE 2025 AIR 986</span>
+             </div>
+             <div class="glass-card px-4 py-2 rounded-lg flex items-center gap-2 text-sm text-slate-200 border-l-4 border-l-indigo-500">
+                <i data-lucide="cpu" class="w-4 h-4 text-indigo-400"></i>
+                <span>IEEE Presenter</span>
+             </div>
+             <div class="glass-card px-4 py-2 rounded-lg flex items-center gap-2 text-sm text-slate-200 border-l-4 border-l-cyan-500">
+                <i data-lucide="server" class="w-4 h-4 text-cyan-400"></i>
+                <span>Backend & API Specialist</span>
+             </div>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex flex-wrap justify-center gap-4 pt-4">
+            <a href="https://github.com/vibewithvaib" target="_blank" class="flex items-center gap-2 px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-full transition-all hover:scale-105 border border-slate-700 hover:border-slate-500 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+              <i data-lucide="github" class="w-5 h-5"></i><span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/vaibhavi-kadam2701/" target="_blank" class="flex items-center gap-2 px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white rounded-full transition-all hover:scale-105 border border-slate-700 hover:border-slate-500 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+              <i data-lucide="linkedin" class="w-5 h-5"></i><span>LinkedIn</span>
+            </a>
+            <a href="mailto:kadamvaibhavi2701@gmail.com" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-full transition-all hover:scale-105 shadow-[0_0_20px_rgba(99,102,241,0.3)]">
+              <i data-lucide="mail" class="w-5 h-5"></i><span>Email Me</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="work" class="py-24 relative reveal">
+        <div class="max-w-7xl mx-auto px-6">
+          <div class="mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Curated Work</h2>
+            <div class="h-1 w-20 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full"></div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Project 1 -->
+            <div class="glass-card p-8 rounded-2xl hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1">
+               <div class="flex justify-between items-start mb-6">
+                 <div class="p-3 bg-slate-800/50 rounded-lg text-cyan-400 group-hover:text-purple-400 transition-colors">
+                   <i data-lucide="code-2" class="w-6 h-6"></i>
+                 </div>
+                 <a href="https://github.com/vibewithvaib/CampusRadarFrontend" target="_blank" class="px-4 py-2 text-sm font-medium text-slate-300 bg-slate-800/50 rounded-full hover:bg-purple-500 hover:text-white transition-all flex items-center gap-2">
+                   <i data-lucide="github" class="w-4 h-4"></i> View Code
+                 </a>
+               </div>
+               <h3 class="text-xl font-bold text-white mb-3 group-hover:text-purple-300 transition-colors">CampusRadar — Smart Campus Companion</h3>
+               <p class="text-slate-400 mb-6 leading-relaxed">A comprehensive platform featuring role-based authentication, real-time notice broadcasting, and placement eligibility tracking to streamline campus communications.</p>
+               <div class="flex flex-wrap gap-2">
+                 <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">MongoDB</span>
+                 <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Express.js</span>
+                 <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">React</span>
+                 <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Node.js</span>
+               </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="glass-card p-8 rounded-2xl hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1">
+                <div class="flex justify-between items-start mb-6">
+                  <div class="p-3 bg-slate-800/50 rounded-lg text-cyan-400 group-hover:text-purple-400 transition-colors">
+                    <i data-lucide="code-2" class="w-6 h-6"></i>
+                  </div>
+                  <a href="https://ieeexplore.ieee.org/document/10497386" target="_blank" class="px-4 py-2 text-sm font-medium text-slate-300 bg-slate-800/50 rounded-full hover:bg-purple-500 hover:text-white transition-all flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> View Paper
+                  </a>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3 group-hover:text-purple-300 transition-colors">PaperCrawler — Paper Approval Automation</h3>
+                <p class="text-slate-400 mb-6 leading-relaxed">Automated workflow system achieving 85% faster reviews with integrated NLP-based plagiarism detection for academic papers.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Python</span>
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Node.js</span>
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">React</span>
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">NLP</span>
+                </div>
+             </div>
+
+             <!-- Project 3 -->
+            <div class="glass-card p-8 rounded-2xl hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1">
+                <div class="flex justify-between items-start mb-6">
+                  <div class="p-3 bg-slate-800/50 rounded-lg text-cyan-400 group-hover:text-purple-400 transition-colors">
+                    <i data-lucide="code-2" class="w-6 h-6"></i>
+                  </div>
+                  <a href="https://colab.research.google.com/drive/1pj3OVlTw2v5r4_SPGOt3A_hzXQAWEwbx?usp=sharing" target="_blank" class="px-4 py-2 text-sm font-medium text-slate-300 bg-slate-800/50 rounded-full hover:bg-purple-500 hover:text-white transition-all flex items-center gap-2">
+                    <i data-lucide="terminal" class="w-4 h-4"></i> View Notebook
+                  </a>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3 group-hover:text-purple-300 transition-colors">AI-Powered Network Intrusion Detection</h3>
+                <p class="text-slate-400 mb-6 leading-relaxed">Security system delivering 96% attack detection accuracy using Machine Learning algorithms coupled with real-time monitoring dashboards.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Python</span>
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Scikit-Learn</span>
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">ML</span>
+                </div>
+             </div>
+
+             <!-- Project 4 -->
+            <div class="glass-card p-8 rounded-2xl hover:border-purple-500/30 transition-all duration-300 group hover:-translate-y-1">
+                <div class="flex justify-between items-start mb-6">
+                  <div class="p-3 bg-slate-800/50 rounded-lg text-cyan-400 group-hover:text-purple-400 transition-colors">
+                    <i data-lucide="code-2" class="w-6 h-6"></i>
+                  </div>
+                  <a href="https://github.com/vibewithvaib/SwiftStaff-Frontend" target="_blank" class="px-4 py-2 text-sm font-medium text-slate-300 bg-slate-800/50 rounded-full hover:bg-purple-500 hover:text-white transition-all flex items-center gap-2">
+                    <i data-lucide="github" class="w-4 h-4"></i> View Code
+                  </a>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3 group-hover:text-purple-300 transition-colors">Job Portal — MERN Stack Application</h3>
+                <p class="text-slate-400 mb-6 leading-relaxed">Full-featured job board with secure posting capabilities, robust authentication, and protected routes for employers and seekers.</p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">MongoDB</span>
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Express.js</span>
+                  <span class="text-xs font-medium px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">React</span>
+                </div>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools Lab Section -->
+      <section id="tools-lab" class="py-24 relative reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Tools Lab</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full mb-6"></div>
+                <p className="text-slate-400 max-w-2xl">Experimental assignments and prototypes exploring design, AI, and educational technology.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="tools-grid">
+                <!-- Content populated by JS -->
+            </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="py-24 relative bg-slate-900/30 reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Technical Arsenal</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full"></div>
+            </div>
+            <div class="space-y-12">
+                <!-- Languages -->
+                <div>
+                    <h3 class="text-xl font-semibold text-slate-300 mb-6 flex items-center gap-3">
+                        <span class="w-2 h-8 bg-gradient-to-b from-purple-500 to-cyan-500 rounded-full"></span> Languages
+                    </h3>
+                    <div class="flex flex-wrap gap-3 pl-5">
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">C++</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">SQL</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Python</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">JavaScript</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Java</div>
+                    </div>
+                </div>
+                 <!-- Frameworks -->
+                 <div>
+                    <h3 class="text-xl font-semibold text-slate-300 mb-6 flex items-center gap-3">
+                        <span class="w-2 h-8 bg-gradient-to-b from-purple-500 to-cyan-500 rounded-full"></span> Frameworks & Libraries
+                    </h3>
+                    <div class="flex flex-wrap gap-3 pl-5">
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Express.js</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">React.js</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Spring Boot</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Pandas</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">NumPy</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Scikit-Learn</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Microservices</div>
+                    </div>
+                </div>
+                 <!-- Databases -->
+                 <div>
+                    <h3 class="text-xl font-semibold text-slate-300 mb-6 flex items-center gap-3">
+                        <span class="w-2 h-8 bg-gradient-to-b from-purple-500 to-cyan-500 rounded-full"></span> Databases & Cloud
+                    </h3>
+                    <div class="flex flex-wrap gap-3 pl-5">
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">MongoDB</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">MySQL</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">AWS</div>
+                    </div>
+                </div>
+                 <!-- Tools -->
+                 <div>
+                    <h3 class="text-xl font-semibold text-slate-300 mb-6 flex items-center gap-3">
+                        <span class="w-2 h-8 bg-gradient-to-b from-purple-500 to-cyan-500 rounded-full"></span> Tools
+                    </h3>
+                    <div class="flex flex-wrap gap-3 pl-5">
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Git</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">VS Code</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Jupyter</div>
+                        <div class="px-4 py-2 bg-slate-800 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-cyan-500/50 transition-all cursor-default">Colab</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      <!-- Journey Section -->
+      <section id="journey" class="py-24 relative reveal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">My Journey</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Education -->
+                <div>
+                    <div class="flex items-center gap-3 mb-8 text-2xl font-bold text-white">
+                        <i data-lucide="graduation-cap" class="text-purple-400"></i>
+                        <h3>Education</h3>
+                    </div>
+                    <div class="relative border-l-2 border-slate-800 ml-3 space-y-12 pb-4">
+                        <!-- IIT -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-950 border-2 border-purple-500"></span>
+                            <div class="bg-slate-900/50 p-6 rounded-xl border border-white/5 hover:border-purple-500/30 transition-colors">
+                                <span class="text-xs font-mono text-purple-400 mb-1 block">2025–2027</span>
+                                <h4 class="text-lg font-bold text-white">M.Tech</h4>
+                                <p class="text-slate-400 font-medium mb-2">IIT Bombay</p>
+                                <p class="text-sm text-slate-500">Specialization in Educational Technology.</p>
+                            </div>
+                        </div>
+                         <!-- CDAC -->
+                         <div class="relative pl-8">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-950 border-2 border-purple-500"></span>
+                            <div class="bg-slate-900/50 p-6 rounded-xl border border-white/5 hover:border-purple-500/30 transition-colors">
+                                <span class="text-xs font-mono text-purple-400 mb-1 block">2025</span>
+                                <h4 class="text-lg font-bold text-white">PG DAC</h4>
+                                <p class="text-slate-400 font-medium mb-2">CDAC Pune</p>
+                                <p class="text-sm text-slate-500">Post Graduate Diploma in Advanced Computing.</p>
+                            </div>
+                        </div>
+                        <!-- BE -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-950 border-2 border-purple-500"></span>
+                            <div class="bg-slate-900/50 p-6 rounded-xl border border-white/5 hover:border-purple-500/30 transition-colors">
+                                <span class="text-xs font-mono text-purple-400 mb-1 block">2020–2024</span>
+                                <h4 class="text-lg font-bold text-white">BE Computer Engineering</h4>
+                                <p class="text-slate-400 font-medium mb-2">University of Mumbai</p>
+                                <p class="text-sm text-slate-500">Graduated with a GPA of 9.43.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div>
+                    <div class="flex items-center gap-3 mb-8 text-2xl font-bold text-white">
+                        <i data-lucide="briefcase" class="text-cyan-400"></i>
+                        <h3>Experience</h3>
+                    </div>
+                    <div class="relative border-l-2 border-slate-800 ml-3 space-y-12 pb-4">
+                        <!-- Zeev -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-950 border-2 border-cyan-500"></span>
+                            <div class="bg-slate-900/50 p-6 rounded-xl border border-white/5 hover:border-cyan-500/30 transition-colors">
+                                <span class="text-xs font-mono text-cyan-400 mb-1 block">2023</span>
+                                <h4 class="text-lg font-bold text-white">Full Stack Developer</h4>
+                                <p class="text-slate-400 font-medium mb-2">Zeev</p>
+                                <p class="text-sm text-slate-500">Focused on API scaling, resulting in a 15% uptime improvement for critical services.</p>
+                            </div>
+                        </div>
+                         <!-- Eutopia -->
+                         <div class="relative pl-8">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-950 border-2 border-cyan-500"></span>
+                            <div class="bg-slate-900/50 p-6 rounded-xl border border-white/5 hover:border-cyan-500/30 transition-colors">
+                                <span class="text-xs font-mono text-cyan-400 mb-1 block">2023</span>
+                                <h4 class="text-lg font-bold text-white">Backend Developer</h4>
+                                <p class="text-slate-400 font-medium mb-2">Eutopia</p>
+                                <p class="text-sm text-slate-500">Optimized database queries and API endpoints, improving response time by 30%.</p>
+                            </div>
+                        </div>
+                        <!-- Moyyn -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-950 border-2 border-cyan-500"></span>
+                            <div class="bg-slate-900/50 p-6 rounded-xl border border-white/5 hover:border-cyan-500/30 transition-colors">
+                                <span class="text-xs font-mono text-cyan-400 mb-1 block">2022</span>
+                                <h4 class="text-lg font-bold text-white">Python Developer</h4>
+                                <p class="text-slate-400 font-medium mb-2">Moyyn</p>
+                                <p class="text-sm text-slate-500">Developed automation scripts that reduced manual data entry work by 65%.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Contact Footer -->
+    <footer id="contact" class="relative pt-24 pb-12 overflow-hidden reveal">
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Let’s Connect</h2>
+                <p className="text-lg text-slate-400 mb-8">Open to new opportunities & collaborations! Say hi 👋</p>
+                
+                <div class="flex flex-wrap justify-center gap-6 mt-8">
+                    <a href="mailto:kadamvaibhavi2701@gmail.com" class="group relative px-8 py-4 bg-slate-900 rounded-full border border-slate-700 text-white font-medium overflow-hidden transition-all hover:scale-105 hover:border-purple-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)]">
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-cyan-600/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="flex items-center gap-3 relative z-10"><i data-lucide="mail" class="w-5 h-5"></i><span>Send an Email</span></div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/vaibhavi-kadam2701/" target="_blank" class="group relative px-8 py-4 bg-slate-900 rounded-full border border-slate-700 text-white font-medium overflow-hidden transition-all hover:scale-105 hover:border-blue-500 hover:shadow-[0_0_30px_rgba(59,130,246,0.4)]">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-cyan-600/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="flex items-center gap-3 relative z-10"><i data-lucide="linkedin" class="w-5 h-5"></i><span>LinkedIn</span></div>
+                    </a>
+                    <a href="https://github.com/vibewithvaib" target="_blank" class="group relative px-8 py-4 bg-slate-900 rounded-full border border-slate-700 text-white font-medium overflow-hidden transition-all hover:scale-105 hover:border-slate-500 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)]">
+                        <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="flex items-center gap-3 relative z-10"><i data-lucide="github" class="w-5 h-5"></i><span>GitHub</span></div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-500 text-sm">
+                <p>© 2025 Vaibhavi Kadam. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="https://github.com/vibewithvaib" class="hover:text-white transition-colors"><i data-lucide="github" class="w-4 h-4"></i></a>
+                    <a href="https://www.linkedin.com/in/vaibhavi-kadam2701/" class="hover:text-white transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                    <a href="mailto:kadamvaibhavi2701@gmail.com" class="hover:text-white transition-colors"><i data-lucide="mail" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tools Modal -->
+    <div id="modal-overlay" class="fixed inset-0 z-[60] hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-950/90 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div id="modal-content" class="relative w-full max-w-2xl bg-slate-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col modal-enter">
+            <!-- Content Injected via JS -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Data for Tools Lab
+        const toolsData = [
+            {
+                id: 1,
+                title: "DSA Sim – Data Structure & Algorithm Visualizer",
+                summary: "Web app that turns classic DSA problems into step-by-step animations.",
+                description: "A web app that turns classic DSA problems into step-by-step animations so coders can “see” the dry run instead of tracing everything on a whiteboard. It targets learners who already know how to code but want to deepen their intuition about how an algorithm actually executes.",
+                learnings: [
+                "Designed a state-snapshot engine that records each critical state change and replays it like a timeline.",
+                "Implemented full playback controls (pause, step, rewind) to support different learning paces.",
+                "Understood how to translate algorithm steps into clear visual states without overwhelming the user."
+                ],
+                assignmentLink: "https://drive.google.com/file/d/1e_CvTyyPpXfSXjLSBi6pMx2jcT4AdNNM/view?usp=sharing",
+                toolsUsed: ["Cursor", "Claude", "Gemini", "React", "Vite", "Tailwind CSS", "Netlify"]
+            },
+            {
+                id: 2,
+                title: "PATHIKA – Inclusive Skill Development App",
+                summary: "UI/UX prototype for PwD skill development and employment.",
+                description: "UI/UX prototype for PATHIKA, an app that supports skill development and employment for people with disabilities by combining accessible content, assistive-tech friendly design, and community features.",
+                learnings: [
+                "Applied accessibility-first thinking: voice navigation, screen reader-friendly layouts, captions, and sign-language support.",
+                "Used design systems and Figma Community UI kits to speed up prototyping while keeping consistency.",
+                "Learned how to map stakeholder needs (PwDs, NGOs, employers) into concrete interface flows."
+                ],
+                assignmentLink: "https://drive.google.com/file/d/1o6IKh4JqY4UsXyYKwJHsBT-FJqZcIoWp/view?usp=sharing",
+                toolsUsed: ["Figma", "Uizard", "ChatGPT"]
+            },
+            {
+                id: 3,
+                title: "Interactive Hindi Learning Game",
+                summary: "Gamified gender & idiom learning via prompt engineering.",
+                description: "An interactive game concept to help non-Hindi speakers master noun genders and idioms using stories, flashcards, and quizzes. The core idea was to design with prompt frameworks, not just use AI casually.",
+                learnings: [
+                "Compared how different prompt frameworks change the final design—CLEAR for deep learning flow, PAR for fast game loops, AIDA for engagement.",
+                "Designed a detective-style narrative where understanding gender and idioms is required to progress in the story.",
+                "Practiced iterating prompts to improve narrative, scaffolding, game mechanics, and UI hints."
+                ],
+                assignmentLink: "https://drive.google.com/file/d/1GEsTLdYyUe-lvr0eKQ96MUq6kGaaSDvK/view?usp=sharing",
+                toolsUsed: ["Gemini", "CLEAR", "LEAR", "PAR", "AIDA", "PEAS", "STAR"]
+            },
+            {
+                id: 4,
+                title: "Educational Video – ET@10 Chapter 6",
+                summary: "Visualizing dense theory into engaging motion content.",
+                description: "A short educational video explaining part of the ET@10 curriculum (Chapter 6, Part 2), aimed at turning dense theory into something visual and easy to consume.",
+                learnings: [
+                "Storyboarded concepts first, then layered visuals, text, and motion in Canva.",
+                "Used NotebookLM to refine script structure and ensure explanations were logically connected.",
+                "Learned how pacing, on-screen text, and visuals affect cognitive load for learners."
+                ],
+                assignmentLink: "https://www.canva.com/design/DAGyaLN2Tkw/z5A6E5icxobc33plZ6mtuA/edit?utm_content=DAGyaLN2Tkw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton",
+                toolsUsed: ["Canva", "NotebookLM", "AI Scripting"]
+            },
+            {
+                id: 5,
+                title: "EMERG(E) Concept Map",
+                summary: "Large-scale visualization of a complex ed-tech ecosystem.",
+                description: "A large-scale concept map capturing the EMERG(E) initiative: how emerging technologies, pedagogy, learning processes, multimodal analytics, and outreach fit together.",
+                learnings: [
+                "Practiced visual knowledge structuring across multiple layers (vision, projects, data, analytics).",
+                "Integrated elements like SRL framework, EEG, eye-tracking, VR learning environments, and outreach as connected nodes rather than isolated points.",
+                "Saw how concept maps can quickly communicate a complex research ecosystem."
+                ],
+                assignmentLink: "https://drive.google.com/file/d/14clpkf2pRPYKwR7pHSGP-6fLPEgdo2y-/view?usp=sharing",
+                toolsUsed: ["FigJam"]
+            },
+            {
+                id: 6,
+                title: "CampusRadar Research & Literature Tools",
+                summary: "Feasibility and architecture decisions via AI research tools.",
+                description: "A tools-driven research sprint to evaluate feasibility and uniqueness of CampusRadar, and to pick the right architecture (monolith vs microservices) and backend stack (Spring Boot vs Node.js).",
+                learnings: [
+                "Used Perplexity and Novix to map the existing landscape of campus recruitment and engagement platforms, and to compare architectures and backend options.",
+                "Used Consensus to synthesize conflicting answers and derive evidence-backed research questions.",
+                "Leveraged Litmaps and Scholarly to expand and digest literature efficiently, then turned that into concrete technical decisions and unique positioning for CampusRadar."
+                ],
+                assignmentLink: "https://drive.google.com/file/d/1GEsTLdYyUe-lvr0eKQ96MUq6kGaaSDvK/view?usp=sharing",
+                toolsUsed: ["Perplexity", "Novix", "Consensus", "Litmaps", "Scholarly"]
+            },
+            {
+                id: 8,
+                title: "Eye-Tracking Exploration",
+                summary: "UX study analyzing gaze patterns on visual designs.",
+                description: "A small UX-oriented study analyzing where people look first on patterned drawings and how their gaze moves across the design.",
+                learnings: [
+                "Observed fixations and scan paths to infer which visual elements attract attention.",
+                "Connected gaze patterns to visual hierarchy, layout, and cognitive load in interface design.",
+                "Learned how multimodal data (like eye-tracking) can inform better learning and UI decisions."
+                ],
+                toolsUsed: ["Eye-Tracking", "Visual Analytics"]
+            }
+        ];
+
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Populate Tools Lab Grid
+        const toolsGrid = document.getElementById('tools-grid');
+        toolsData.forEach((tool, index) => {
+            const delay = index * 50;
+            const card = document.createElement('div');
+            card.className = "glass-card p-6 rounded-xl hover:bg-slate-800/60 cursor-pointer transition-all hover:scale-[1.02] border-l-2 border-l-transparent hover:border-l-cyan-400 group reveal";
+            card.style.transitionDelay = `${delay}ms`;
+            card.innerHTML = `
+                <h3 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">${tool.title}</h3>
+                <p class="text-sm text-slate-400 mb-4 line-clamp-2">${tool.summary}</p>
+                <button class="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1 group-hover:gap-2 transition-all">
+                   View Details <i data-lucide="external-link" class="w-3 h-3"></i>
+                </button>
+            `;
+            card.addEventListener('click', () => openModal(tool));
+            toolsGrid.appendChild(card);
+        });
+        // Re-run createIcons for dynamically added content
+        lucide.createIcons();
+
+
+        // Modal Logic
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalContent = document.getElementById('modal-content');
+
+        function openModal(tool) {
+            const toolsBadges = tool.toolsUsed ? tool.toolsUsed.map(t => `<span class="text-xs px-2 py-1 bg-slate-800 text-purple-300 rounded border border-purple-500/20">${t}</span>`).join('') : '';
+            const learningsList = tool.learnings.map(l => `<li class="flex items-start gap-2 text-slate-300 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-1.5 shrink-0"></span>${l}</li>`).join('');
+            
+            let linkHtml = '';
+            if (tool.assignmentLink) {
+                linkHtml = `
+                <div class="bg-slate-950/50 rounded-xl p-5 border border-white/5">
+                     <h4 class="text-sm font-bold text-white mb-3">Project Resource</h4>
+                     <a href="${tool.assignmentLink}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-cyan-600/10 text-cyan-400 hover:bg-cyan-600/20 border border-cyan-500/30 rounded-lg transition-colors text-sm font-medium">
+                       <i data-lucide="external-link" class="w-4 h-4"></i> View Assignment
+                     </a>
+                </div>`;
+            }
+
+            modalContent.innerHTML = `
+              <div class="p-6 border-b border-white/10 flex justify-between items-start bg-slate-900/50">
+                <div>
+                  <h3 class="text-2xl font-bold text-white mb-2">${tool.title}</h3>
+                  <div class="flex flex-wrap gap-2">${toolsBadges}</div>
+                </div>
+                <button onclick="closeModal()" class="p-2 hover:bg-slate-800 rounded-full transition-colors text-slate-400 hover:text-white">
+                  <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+              </div>
+              <div class="p-6 overflow-y-auto custom-scrollbar">
+                <div class="mb-8">
+                  <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-2">Description</h4>
+                  <p class="text-slate-300 leading-relaxed">${tool.description}</p>
+                </div>
+                <div class="mb-8">
+                  <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> Key Learnings
+                  </h4>
+                  <ul class="space-y-2">${learningsList}</ul>
+                </div>
+                ${linkHtml}
+              </div>
+              <div class="p-4 border-t border-white/10 bg-slate-900/50 flex justify-end">
+                <button onclick="closeModal()" class="px-4 py-2 text-slate-300 hover:text-white text-sm font-medium transition-colors">Close</button>
+              </div>
+            `;
+            
+            modalOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            modalOverlay.classList.add('hidden');
+            document.body.style.overflow = 'unset';
+        }
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuBtn.innerHTML = '<i data-lucide="x"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuBtn.innerHTML = '<i data-lucide="menu"></i>';
+            }
+            lucide.createIcons();
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Scroll Navbar Styling
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-slate-950/80', 'backdrop-blur-lg', 'border-b', 'border-white/5');
+            } else {
+                navbar.classList.remove('bg-slate-950/80', 'backdrop-blur-lg', 'border-b', 'border-white/5');
+            }
+        });
+
+        // Reveal Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
